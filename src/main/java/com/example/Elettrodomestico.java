@@ -1,10 +1,22 @@
 package com.example;
 
-public class Elettrodomestico {
+public class Elettrodomestico implements Comparable<Elettrodomestico>{
     private String marca;
     private String modello;
     private double prezzo;
     private int mesigaranzia;
+    public Elettrodomestico(String marca, String modello, double prezzo, int mesigaranzia) {
+        this.marca = marca;
+        this.modello = modello;
+        this.prezzo = prezzo;
+        this.mesigaranzia = mesigaranzia;
+    }
+    public Elettrodomestico(Elettrodomestico copia) {
+        this.marca = copia.marca;
+        this.modello = copia.modello;
+        this.prezzo = copia.prezzo;
+        this.mesigaranzia = copia.mesigaranzia;
+    }
     public String getMarca() {
         return marca;
     }
@@ -29,24 +41,15 @@ public class Elettrodomestico {
     public void setMesigaranzia(int mesigaranzia) {
         this.mesigaranzia = mesigaranzia;
     }
-    public Elettrodomestico(String marca, String modello, double prezzo, int mesigaranzia) {
-        this.marca = marca;
-        this.modello = modello;
-        this.prezzo = prezzo;
-        this.mesigaranzia = mesigaranzia;
-    }
-    public Elettrodomestico(Elettrodomestico copia) {
-        this.marca = copia.marca;
-        this.modello = copia.modello;
-        this.prezzo = copia.prezzo;
-        this.mesigaranzia = copia.mesigaranzia;
-    }
     @Override
     public String toString() {
         return "Elettrodomestico [marca=" + marca + ", modello=" + modello + ", prezzo=" + prezzo + ", mesigaranzia="
                 + mesigaranzia + "]";
     }
     
-
+   @Override
+    public int compareTo(Elettrodomestico altro) {
+        return Double.compare(this.prezzo, altro.prezzo);
+    }
     
 }

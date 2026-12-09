@@ -5,7 +5,8 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner tastiera = new Scanner(System.in);
-        // Inizializza qui il negozio.
+        Negozio n=new Negozio();
+        Lavatrice l=new Lavatrice("padrenieri","cadavere", 104, 0, 0, 0, "morto");
 
         boolean continua = true;
         while (continua) {
@@ -22,6 +23,7 @@ public class Main {
             switch (scelta) {
                 case 1:
                     System.out.println("Da completare - Inserisci una lavatrice");
+                    n.visualizza();
                     break;
                 case 2:
                     System.out.println("Da completare - Inserisci un televisore");
